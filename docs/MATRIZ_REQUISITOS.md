@@ -1,0 +1,29 @@
+# Matriz de requisitos e evidências
+
+Contrato inicial da etapa 01. Os caminhos e nomes de função abaixo são **interfaces planejadas**, não provas de implementação. Cada etapa deverá substituir “Planejado” pela função e pelo experimento efetivamente executados, com link para a figura ou tabela real. O `main.py` apenas orquestra.
+
+| Item | Requisito verificável | Módulo / função planejada | Experimento e evidência | Estado |
+| --- | --- | --- | --- | --- |
+| 3.1 | Perceptron e MLP com forward, retropropagação e gradiente em NumPy | `fundamentos/perceptron_numpy.py`, `fundamentos/mlp_numpy.py` | XOR, gradiente numérico e bots sintéticos | Planejado |
+| 3.1 | Sigmoide, tanh e ReLU; curvas por época e gradiente que desaparece | `fundamentos/ativacoes.py` | Três execuções comparáveis e curvas perda/acurácia | Planejado |
+| 3.2 | CNN própria com convolução, pooling, dropout e densa | `modelos/cnn_tf.py` | Treino de imagens permitidas × fora da política | Planejado |
+| 3.2 | CNN × MLP achatada; parâmetros, tempo, acurácia | `modelos/cnn_tf.py` | Tabela comparativa e curvas | Planejado |
+| 3.2 | Recorte, ruído, compressão e mapas/filtros | `modelos/cnn_tf.py` | Ablação de augmentation e visualização da primeira camada | Planejado |
+| 3.3 | Limpeza, tokenização, vocabulário e padding | `modelos/pipeline_texto.py` | Testes do pipeline e estatísticas do vocabulário | Planejado |
+| 3.3 | LSTM × encoder Transformer; desempenho e tempo | `modelos/lstm_tf.py`, `modelos/finetuning.py` | Tabela LSTM × BERT e discussão de atenção | Planejado |
+| 3.4 | Treino do zero × extrator congelado × fine-tuning parcial | `modelos/finetuning.py` | Três execuções, curvas, tempo e parâmetros treináveis | Planejado |
+| 3.4 | Embeddings para comentários quase duplicados e projeção 2D | `modelos/embeddings.py` | Busca por cosseno, pares sintéticos e PCA/t-SNE | Planejado |
+| 3.4 | Mesma LSTM em TensorFlow e PyTorch, exportada | `modelos/lstm_tf.py`, `modelos/lstm_torch.py` | Métricas, tempo, linhas de código, `.keras` e `.pt` | Planejado |
+| 3.5 | Matriz, precisão, recall, F1 macro/por classe, ROC/AUC e limiar | `avaliacao/metricas.py` | Métricas de validação; teste final isolado | Planejado |
+| 3.5 | Interpretação de imagem e texto; análise de erros | `avaliacao/interpretacao.py` | Grad-CAM/saliência e atenção/LIME/SHAP | Planejado |
+| 3.5 | Viés por subgrupo, LGPD, Model Card e estudo ENADE | `avaliacao/vies.py`, `MODEL_CARD.md` | Auditoria, relatório técnico e estudo de caso | Planejado |
+| Tema 5 | Encaminhamento e uma complementar: fila de revisão humana | `dominio/`, `main.py` | Demo com imagem/texto novos e decisão humana registrada | Planejado |
+| Transversal | Testes de 4 componentes e reprodução ±1 p.p. | `testes/`, `treino/semente.py` | Relatório de testes e repetição das métricas | Planejado |
+| Entregas | Git, testes, relatório de experimentos e PDF técnico de 8–12 páginas | `README.md`, `experimentos/`, relatório final | Checklist de entrega e defesa | Planejado |
+
+## Como atualizar
+
+- Registrar caminho e nome da função **existente** assim que cada módulo for aceito.
+- Colocar identificação da execução em `experimentos/resultados.csv`; vincular gráfico/tabela ao resultado, sem inventar valores.
+- Informar a partição usada. O teste só pode entrar na avaliação final.
+- Se a arquitetura ou o nome de uma função mudar, atualizar esta matriz e o README no mesmo commit.

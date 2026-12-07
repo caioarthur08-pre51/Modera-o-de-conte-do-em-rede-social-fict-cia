@@ -1,0 +1,1 @@
+execucao,etapa,item,modelo,seed,particao,n_amostras,dispositivo,versoes,tempo_treino_s,latencia_ms,acuracia,precisao,recall,f1_macro,f1_toxica,auc,observacoes

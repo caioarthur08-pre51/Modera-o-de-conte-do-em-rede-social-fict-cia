@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+
+# Os conjuntos públicos e os textos reais não entram no repositório.
+dados/brutos/
+dados/processados/
+dados/downloads/
+
+# Checkpoints grandes exigem um script de regeneração versionado.
+modelos_salvos/*.pt
+modelos_salvos/*.pth
+modelos_salvos/*.keras
+modelos_salvos/*.h5
+modelos_salvos/saved_model/

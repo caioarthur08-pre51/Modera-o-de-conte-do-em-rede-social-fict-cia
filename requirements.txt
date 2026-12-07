@@ -1,0 +1,10 @@
+# Versões de referência para Python 3.12. Validar novamente no Colab usado no treino.
+numpy==1.26.4
+pandas==2.2.3
+matplotlib==3.9.2
+scikit-learn==1.5.2
+Pillow==11.0.0
+tensorflow==2.18.0
+torch==2.5.1
+transformers==4.46.3
+pytest==8.3.4
