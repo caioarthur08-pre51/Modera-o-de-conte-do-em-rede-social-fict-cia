@@ -44,6 +44,11 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         preparar_dados(args.conjuntos)
         return 0
+    if args.comando == "treinar" and args.modelo == "bots":
+        from treino.experimento_fundamentos import executar_tudo
+
+        executar_tudo()
+        return 0
     parser.error(
         f"'{args.comando}' está definido no contrato, mas ainda não foi implementado. "
         "Consulte a etapa correspondente no README."

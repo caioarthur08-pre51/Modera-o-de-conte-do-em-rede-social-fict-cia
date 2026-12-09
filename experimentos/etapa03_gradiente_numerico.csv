@@ -1,0 +1,8 @@
+modelo,ativacao,erro_relativo_max,tolerancia,passou
+perceptron,-,8.116836498363744e-12,1e-06,True
+"mlp(16,)",sigmoide,2.169713770813523e-10,1e-06,True
+"mlp(8, 8)",sigmoide,1.2925627595095607e-09,1e-06,True
+"mlp(16,)",tanh,6.284055298439516e-11,1e-06,True
+"mlp(8, 8)",tanh,1.1450631158222901e-10,1e-06,True
+"mlp(16,)",relu,9.106007899599778e-11,1e-06,True
+"mlp(8, 8)",relu,2.416452022482925e-10,1e-06,True

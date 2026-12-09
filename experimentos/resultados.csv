@@ -1,1 +1,7 @@
 execucao,etapa,item,modelo,seed,particao,n_amostras,dispositivo,versoes,tempo_treino_s,latencia_ms,acuracia,precisao,recall,f1_macro,f1_toxica,auc,observacoes
+e03_xor_perceptron,03,3.1,perceptron_numpy,42,xor_4_pontos,4,cpu,python=3.12.3;numpy=1.26.4,,,0.5000,,,,,,"2000 épocas, taxa 0.5; fronteira linear"
+e03_xor_mlp,03,3.1,mlp_numpy,42,xor_4_pontos,4,cpu,python=3.12.3;numpy=1.26.4,,,1.0000,,,,,,"2000 épocas, taxa 0.5; MLP 2-4-1 tanh"
+e03_bots_perceptron,03,3.1,perceptron_numpy,42,validacao,900,cpu,python=3.12.3;numpy=1.26.4,0.0452,,0.9233,0.9028,0.8834,0.9166,,0.9650,"150 épocas, taxa 1.0, lote completo"
+e03_bots_sigmoide,03,3.1,mlp_numpy_sigmoide,42,validacao,900,cpu,python=3.12.3;numpy=1.26.4,1.4737,,0.9289,0.9146,0.8865,0.9225,,0.9674,"4-16-1, 150 épocas, taxa 0.1, lote 64; perda_val_final 0.1959; precisão/recall da classe bot"
+e03_bots_tanh,03,3.1,mlp_numpy_tanh,42,validacao,900,cpu,python=3.12.3;numpy=1.26.4,0.6422,,0.9356,0.9295,0.8896,0.9296,,0.9730,"4-16-1, 150 épocas, taxa 0.1, lote 64; perda_val_final 0.1774; precisão/recall da classe bot"
+e03_bots_relu,03,3.1,mlp_numpy_relu,42,validacao,900,cpu,python=3.12.3;numpy=1.26.4,0.5474,,0.9356,0.9295,0.8896,0.9296,,0.9742,"4-16-1, 150 épocas, taxa 0.1, lote 64; perda_val_final 0.1761; precisão/recall da classe bot"

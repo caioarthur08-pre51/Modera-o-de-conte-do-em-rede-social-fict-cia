@@ -4,8 +4,8 @@ Contrato inicial da etapa 01. Os caminhos e nomes de função abaixo são **inte
 
 | Item | Requisito verificável | Módulo / função planejada | Experimento e evidência | Estado |
 | --- | --- | --- | --- | --- |
-| 3.1 | Perceptron e MLP com forward, retropropagação e gradiente em NumPy | `fundamentos/perceptron_numpy.py`, `fundamentos/mlp_numpy.py` | XOR, gradiente numérico e bots sintéticos | Planejado |
-| 3.1 | Sigmoide, tanh e ReLU; curvas por época e gradiente que desaparece | `fundamentos/ativacoes.py` | Três execuções comparáveis e curvas perda/acurácia | Planejado |
+| 3.1 | Perceptron e MLP com forward, retropropagação e gradiente em NumPy | `Perceptron.forward/gradientes/passo`, `MLP.forward/backward/passo` (`fundamentos/`); `gradiente_numerico.erro_relativo_maximo` | `treino/experimento_fundamentos.py`: XOR (perceptron 50%, MLP 100%, `graficos/etapa03_xor_fronteiras.png`), gradiente numérico (erro máx. 1,3e-9 < 1e-6) | Feito (etapa 03) |
+| 3.1 | Sigmoide, tanh e ReLU; curvas por época e gradiente que desaparece | `fundamentos/ativacoes.py`; `experimento_ativacoes`, `experimento_gradiente_profundo` | `graficos/etapa03_curvas_ativacoes.png`, `graficos/etapa03_gradiente_por_camada.png`, linhas `e03_*` em `resultados.csv`; escolha: ReLU (`fundamentos/README.md`) | Feito (etapa 03) |
 | 3.2 | CNN própria com convolução, pooling, dropout e densa | `modelos/cnn_tf.py` | Treino de imagens permitidas × fora da política | Planejado |
 | 3.2 | CNN × MLP achatada; parâmetros, tempo, acurácia | `modelos/cnn_tf.py` | Tabela comparativa e curvas | Planejado |
 | 3.2 | Recorte, ruído, compressão e mapas/filtros | `modelos/cnn_tf.py` | Ablação de augmentation e visualização da primeira camada | Planejado |
