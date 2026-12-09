@@ -20,6 +20,7 @@ def criar_parser() -> argparse.ArgumentParser:
 
     treinar = comandos.add_parser("treinar", help="Treinar um modelo")
     treinar.add_argument("--modelo", choices=MODELOS, required=True)
+    treinar.add_argument("--epocas", type=int, help="máximo de épocas (CNN: padrão 20)")
 
     avaliar = comandos.add_parser("avaliar", help="Avaliar um modelo")
     avaliar.add_argument("--modelo", choices=MODELOS, required=True)
@@ -48,6 +49,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         from treino.experimento_fundamentos import executar_tudo
 
         executar_tudo()
+        return 0
+    if args.comando == "treinar" and args.modelo == "cnn":
+        from treino.treinar_cnn import EPOCAS, executar_tudo as treinar_cnn
+
+        treinar_cnn(epocas=args.epocas or EPOCAS)
         return 0
     parser.error(
         f"'{args.comando}' está definido no contrato, mas ainda não foi implementado. "

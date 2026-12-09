@@ -6,9 +6,9 @@ Contrato inicial da etapa 01. Os caminhos e nomes de função abaixo são **inte
 | --- | --- | --- | --- | --- |
 | 3.1 | Perceptron e MLP com forward, retropropagação e gradiente em NumPy | `Perceptron.forward/gradientes/passo`, `MLP.forward/backward/passo` (`fundamentos/`); `gradiente_numerico.erro_relativo_maximo` | `treino/experimento_fundamentos.py`: XOR (perceptron 50%, MLP 100%, `graficos/etapa03_xor_fronteiras.png`), gradiente numérico (erro máx. 1,3e-9 < 1e-6) | Feito (etapa 03) |
 | 3.1 | Sigmoide, tanh e ReLU; curvas por época e gradiente que desaparece | `fundamentos/ativacoes.py`; `experimento_ativacoes`, `experimento_gradiente_profundo` | `graficos/etapa03_curvas_ativacoes.png`, `graficos/etapa03_gradiente_por_camada.png`, linhas `e03_*` em `resultados.csv`; escolha: ReLU (`fundamentos/README.md`) | Feito (etapa 03) |
-| 3.2 | CNN própria com convolução, pooling, dropout e densa | `modelos/cnn_tf.py` | Treino de imagens permitidas × fora da política | Planejado |
-| 3.2 | CNN × MLP achatada; parâmetros, tempo, acurácia | `modelos/cnn_tf.py` | Tabela comparativa e curvas | Planejado |
-| 3.2 | Recorte, ruído, compressão e mapas/filtros | `modelos/cnn_tf.py` | Ablação de augmentation e visualização da primeira camada | Planejado |
+| 3.2 | CNN própria com convolução, pooling, dropout e densa | `cnn_tf.construir_cnn`, `cnn_tf.prever_imagem` | `treino/treinar_cnn.py` (`e04_cnn_*`); testes em `testes/test_cnn.py` | Código pronto (etapa 04); falta o treino real com CIFAR-10 |
+| 3.2 | CNN × MLP achatada; parâmetros, tempo, acurácia | `cnn_tf.construir_mlp_imagens`, `cnn_tf.parametros_por_camada` | `experimentos/etapa04_cnn_mlp.md`, `graficos/etapa04_curvas_cnn_mlp.png` | Código pronto (etapa 04); falta o treino real |
+| 3.2 | Recorte, ruído, compressão e mapas/filtros | `cnn_tf.aumentar`, `treinar_cnn.grafico_filtros_e_mapas` | `cnn_com_aumento` × `cnn_sem_aumento`; `etapa04_aumento_exemplos.png`, `etapa04_filtros_conv1.png`, `etapa04_mapas_conv1.png` | Código pronto (etapa 04); falta o treino real |
 | 3.3 | Limpeza, tokenização, vocabulário e padding | `modelos/pipeline_texto.py` | Testes do pipeline e estatísticas do vocabulário | Planejado |
 | 3.3 | LSTM × encoder Transformer; desempenho e tempo | `modelos/lstm_tf.py`, `modelos/finetuning.py` | Tabela LSTM × BERT e discussão de atenção | Planejado |
 | 3.4 | Treino do zero × extrator congelado × fine-tuning parcial | `modelos/finetuning.py` | Três execuções, curvas, tempo e parâmetros treináveis | Planejado |

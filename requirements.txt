@@ -5,6 +5,8 @@ matplotlib==3.9.2
 scikit-learn==1.5.2
 Pillow==11.0.0
 tensorflow==2.18.0
+# Versões recentes do Keras (ex.: 3.16) falham ao salvar .keras com numpy 1.26; 3.7.0 funciona com TF 2.18.
+keras==3.7.0
 torch==2.5.1
 transformers==4.46.3
 pytest==8.3.4
