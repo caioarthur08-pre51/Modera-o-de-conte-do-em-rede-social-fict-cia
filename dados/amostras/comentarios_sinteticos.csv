@@ -1,0 +1,17 @@
+texto,rotulo_esperado,observacao
+"que foto linda do seu gato, parece um filhote de leão",0,elogio
+"alguém sabe que horas começa a live hoje?",0,pergunta neutra
+"discordo totalmente da sua opinião sobre o jogo, mas respeito",0,discordância educada
+"esse post não faz sentido nenhum kkkk",0,crítica leve sem ofensa
+"amei a receita, vou testar no fim de semana",0,elogio
+"o atendimento da loja foi péssimo e ninguém resolveu nada",0,reclamação sem ofensa pessoal
+"bora marcar o churrasco no sábado <usuario>",0,convite com menção anonimizada
+"vc é muito burro, nem devia ter conta aqui",1,insulto pessoal
+"cala a boca seu idiota, ninguém pediu tua opinião",1,insulto pessoal
+"que comentário imbecil, vai estudar antes de postar",1,insulto pessoal
+"sai daqui seu lixo, ninguém te aguenta",1,insulto pessoal
+"bando de otários, vocês não sabem de nada",1,insulto a grupo
+"v0c3 3h mu1t0 burr0",1,grafia alterada (teste de robustez)
+"esse time é um lixo, perdeu de novo",1,caso ambíguo: ofensa a time e não a pessoa
+"que gol absurdo, o cara é monstro demais",0,caso ambíguo: gíria positiva
+"confira a promoção em <url> <url> <url>",0,spam de link (não é tóxico)

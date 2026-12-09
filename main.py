@@ -12,7 +12,11 @@ def criar_parser() -> argparse.ArgumentParser:
         description="Moderação de conteúdo em rede social fictícia"
     )
     comandos = parser.add_subparsers(dest="comando")
-    comandos.add_parser("preparar-dados", help="Preparar as divisões dos dados")
+    preparar = comandos.add_parser("preparar-dados", help="Preparar as divisões dos dados")
+    preparar.add_argument(
+        "--conjuntos", nargs="+", choices=("toldbr", "cifar10", "bots"),
+        default=["toldbr", "cifar10", "bots"],
+    )
 
     treinar = comandos.add_parser("treinar", help="Treinar um modelo")
     treinar.add_argument("--modelo", choices=MODELOS, required=True)
@@ -34,6 +38,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.comando is None:
         parser.print_help()
+        return 0
+    if args.comando == "preparar-dados":
+        from dados.preparar import preparar_dados
+
+        preparar_dados(args.conjuntos)
         return 0
     parser.error(
         f"'{args.comando}' está definido no contrato, mas ainda não foi implementado. "
