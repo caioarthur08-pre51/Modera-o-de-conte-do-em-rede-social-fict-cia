@@ -17,3 +17,6 @@ modelos_salvos/*.keras
 !modelos_salvos/cnn_tf.keras
 modelos_salvos/*.h5
 modelos_salvos/saved_model/
+
+# Vocabulario derivado dos textos reais.
+modelos_salvos/pipeline_lstm.json
