@@ -59,6 +59,14 @@ def test_validacao_nao_e_aumentada():
     assert np.array_equal(lote, x.astype("float32"))
 
 
+def test_dataset_aumentado_mantem_forma_estatica():
+    x = np.random.default_rng(3).integers(0, 256, (4, 32, 32, 3), dtype=np.uint8)
+    y = np.array([0, 1, 0, 1])
+    ds = cnn_tf.criar_dataset(x, y, 2, treino=True, aumento=True)
+    assert ds.element_spec[0].shape == (None, 32, 32, 3)
+    assert next(iter(ds))[0].shape == (2, 32, 32, 3)
+
+
 def test_prever_imagem_por_caminho(tmp_path, cnn):
     from PIL import Image
 

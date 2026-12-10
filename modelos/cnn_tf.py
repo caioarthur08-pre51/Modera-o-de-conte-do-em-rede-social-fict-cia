@@ -130,7 +130,9 @@ def aumentar(imagem: tf.Tensor, semente: tf.Tensor) -> tf.Tensor:
     )
     x = tf.cast(x, tf.float32)
     x = x + tf.random.stateless_normal(tf.shape(x), seed=s[2], stddev=AUMENTO["ruido_desvio"])
-    return tf.clip_by_value(x, 0.0, 255.0)
+    # A compressão JPEG perde a forma estática no grafo de tf.data. Sem esta
+    # garantia, Flatten não consegue determinar as dimensões durante fit().
+    return tf.ensure_shape(tf.clip_by_value(x, 0.0, 255.0), FORMATO_ENTRADA)
 
 
 def criar_dataset(x, y, lote: int, treino: bool, aumento: bool = False, semente: int = 42) -> tf.data.Dataset:
