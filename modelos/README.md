@@ -47,6 +47,18 @@ As mesmas divisões (`dados/divisoes`), entrada 32×32, Adam 1e-3, lote 128, at�
 - `experimentos/graficos/etapa04_curvas_cnn_mlp.png`: perda e acurácia de treino e validação
 - `etapa04_aumento_exemplos.png`, `etapa04_filtros_conv1.png`, `etapa04_mapas_conv1.png`
 - `experimentos/etapa04_exemplos_demo.csv`: fotos novas de `dados/amostras/imagens/` e confiança × validação
-- `modelos_salvos/cnn_tf.keras` (fora do Git) + `cnn_tf_info.json` (versão, limiar, execução)
+- `modelos_salvos/cnn_tf.keras` (versionado) + `cnn_tf_info.json` (versão, limiar, execução)
 
-> **Situação:** código e testes prontos (`testes/test_cnn.py`). Os números da tabela só existem depois de rodar o treino com o CIFAR-10. Não preencher o relatório antes disso.
+### Resultado medido (validação, 5 000 imagens)
+
+| Execução | Parâmetros | Tempo (s) | Acurácia | F1 macro | AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CNN sem aumento | 224 449 | 65,2 | 0,8586 | **0,8323** | **0,9313** |
+| MLP sem aumento | 401 665 | 40,1 | 0,6836 | 0,6691 | 0,7907 |
+| CNN com aumento | 224 449 | 181,4 | 0,8536 | 0,8321 | 0,9268 |
+
+A CNN sem aumento teve F1 macro 0,1632 acima da MLP com cerca de 44% menos parâmetros. O aumento elevou o recall da classe permitida de 0,7707 para 0,8260, mas reduziu a precisão de 0,7610 para 0,7246. Seu F1 macro ficou praticamente igual (0,8321 contra 0,8323) e a AUC caiu levemente. Portanto, este experimento **não mostrou ganho geral de validação** com o aumento. As curvas mostram o treino com aumento mais difícil e não bastam, isoladamente, para afirmar menor sobreajuste.
+
+O checkpoint corresponde à CNN **sem aumento**, escolhida pelo F1 macro de validação. As duas imagens neutras geradas para demonstração foram classificadas de acordo com a política fictícia (gato: 0,7745 de probabilidade de permitida; carro: 0,0006). A confiança média nesses dois casos foi 0,887, contra 0,881 na validação; **não houve a queda de confiança esperada**. Duas fotos não permitem estimar robustez fora da distribuição. O conjunto de teste oficial ainda não foi usado.
+
+Detalhes: `experimentos/etapa04_cnn_mlp.md`, `experimentos/etapa04_exemplos_demo.csv` e `experimentos/resultados.csv`. Treino realizado em Colab T4, Python 3.12.12, TensorFlow 2.18.0, Keras 3.7.0, NumPy 1.26.4, semente 42. O notebook de execução está [aqui](https://colab.research.google.com/drive/1JOgT7XMSLsS7CwAUULeiu70qMgB1hbu8); o script versionado `treino/treinar_cnn.py` é a fonte do experimento. No ambiente Colab 2026.01, foi necessário remover o JAX pré-instalado após instalar essas versões, devido ao conflito de `ml_dtypes`.

@@ -14,5 +14,6 @@ dados/downloads/
 modelos_salvos/*.pt
 modelos_salvos/*.pth
 modelos_salvos/*.keras
+!modelos_salvos/cnn_tf.keras
 modelos_salvos/*.h5
 modelos_salvos/saved_model/

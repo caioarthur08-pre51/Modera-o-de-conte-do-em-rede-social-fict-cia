@@ -1,0 +1,8 @@
+{
+  "versao": "cnn_tf-2026-12-10",
+  "limiar": 0.5,
+  "execucao": "e04_cnn_sem_aumento",
+  "semente": 42,
+  "f1_macro_validacao": 0.8322708032719672,
+  "regenerar": "python main.py treinar --modelo cnn"
+}

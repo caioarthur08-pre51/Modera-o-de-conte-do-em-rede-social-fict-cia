@@ -17,6 +17,8 @@ python main.py preparar-dados --conjuntos toldbr bots
 
 Citação do ToLD-Br: Leite, J. A.; Silva, D.; Bontcheva, K.; Scarton, C. *Toxic Language Detection in Social Media for Brazilian Portuguese: New Dataset and Multilingual Analysis*. AACL-IJCNLP 2020, p. 914–924.
 
+No Colab da etapa 04, o mesmo pacote CIFAR-10 foi obtido pelo [espelho acadêmico MIT Open Learning](https://huggingface.co/datasets/MIT-OL-AI-D/cifar-10-python), mais rápido naquela sessão. O MD5 `c58f30108f718f92721af3b95e74349a` confirmou que o conteúdo é idêntico ao pacote oficial antes do treino.
+
 ## 2. Regra de rótulo do ToLD-Br
 
 **Versão `v1-maioria-2de3-em-qualquer-categoria`** (`dados/texto_toldbr.py`, `rotulo_toxico`):
