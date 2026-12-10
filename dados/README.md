@@ -12,7 +12,7 @@ python main.py preparar-dados --conjuntos toldbr bots
 | Conjunto | URL oficial | Autoria | Licença / termos | Obtenção | Colunas / classes | Tamanho | Finalidade |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ToLD-Br | [github.com/joaoaleite/ToLD-Br](https://github.com/joaoaleite/ToLD-Br), arquivo `ToLD-BR.csv`, commit `6b325d2` (22/02/2025) | Leite, Silva, Bontcheva e Scarton (AACL-IJCNLP 2020) | CC BY-SA 4.0 (arquivo `LICENSE_ToLD-Br.txt` dos autores). Exige atribuição; obras derivadas na mesma licença | 09/12/2026, via script; SHA-256 `a905b90d…8203c90` conferido | `text` + 6 categorias (`homophobia`, `obscene`, `insult`, `racism`, `misogyny`, `xenophobia`), cada uma com 0 a 3 votos de anotadores | 21 000 tweets, 2,4 MB | Toxicidade binária (LSTM, Transformer, BERT) |
-| CIFAR-10 | [cs.toronto.edu/~kriz/cifar.html](https://www.cs.toronto.edu/~kriz/cifar.html), pacote `cifar-10-python.tar.gz` | Krizhevsky, Nair e Hinton (relatório técnico de 2009) | A página não traz licença formal; o único termo publicado é citar o relatório técnico *Learning Multiple Layers of Features from Tiny Images* (2009). Ver seção 5 | Via script; MD5 publicado `c58f3010…4349a` conferido | 10 classes, imagens RGB 32×32 | 50 000 treino + 10 000 teste oficial, 163 MB | Imagem permitida × fora da política (CNN) |
+| CIFAR-10 | [cs.toronto.edu/~kriz/cifar.html](https://www.cs.toronto.edu/~kriz/cifar.html), pacote `cifar-10-python.tar.gz` | Krizhevsky, Nair e Hinton (relatório técnico de 2009) | A página não traz licença formal; o único termo publicado é citar o relatório técnico *Learning Multiple Layers of Features from Tiny Images* (2009). Ver seção 5 | 10/12/2026; [espelho Zenodo](https://zenodo.org/records/10089977) do pacote oficial, MD5 completo `c58f30108f718f92721af3b95e74349a` conferido antes da extração pelo script | 10 classes, imagens RGB 32×32 | 50 000 treino + 10 000 teste oficial, 163 MB | Imagem permitida × fora da política (CNN) |
 | Bots fictícios | Gerado pelo grupo (`dados/bots_sinteticos.py`, versão `bots-v1`) | Grupo 5 | Autoria própria | Regenerado pelo script | `posts_por_hora`, `idade_conta_dias`, `seguidores`, `proporcao_links`; rótulo `bot` | 6 000 contas | Perceptron e MLP em NumPy (item 3.1) |
 
 Citação do ToLD-Br: Leite, J. A.; Silva, D.; Bontcheva, K.; Scarton, C. *Toxic Language Detection in Social Media for Brazilian Portuguese: New Dataset and Multilingual Analysis*. AACL-IJCNLP 2020, p. 914–924.
@@ -58,7 +58,7 @@ Arquivo versionado: `dados/divisoes/toldbr_divisao.csv` (`id` = linha na versão
 
 - Mapeamento (`dominio/politica.py`): **gato, cão e ave → `permitida`**; avião, automóvel, cervo, sapo, cavalo, navio e caminhão → `fora_da_politica`. É uma regra **inventada** para simular uma plataforma de fotos de pets. Nenhuma classe representa conteúdo perigoso, explícito ou violento, e a CNN não aprende a detectar dano real.
 - **Teste oficial preservado** (10 000). Validação = 5 000 imagens tiradas **só do treino original**, estratificadas pelas 10 classes (500 por classe). Índices em `dados/divisoes/cifar10_validacao_indices.csv`.
-- Contagens esperadas por construção (confirmadas em `dados/divisoes/cifar10_contagens.md` ao rodar o script):
+- Contagens confirmadas pela execução em `dados/divisoes/cifar10_contagens.md`:
 
 | partição | fora da política | permitida | total |
 |---|---|---|---|
