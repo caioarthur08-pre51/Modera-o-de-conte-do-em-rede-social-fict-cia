@@ -1,10 +1,12 @@
 # Imagens novas para a demonstração
 
-Coloque aqui fotos **novas, neutras e sem pessoas** (ex.: o gato ou o cachorro de um integrante, um carro na rua, um avião de brinquedo), em `.jpg` ou `.png`. Não use imagens do CIFAR-10 nem fotos com rostos, placas legíveis ou documentos.
+As imagens desta pasta são **novas, neutras e sem pessoas**. Não vêm do CIFAR-10 e não têm rostos, placas legíveis nem documentos.
 
-Sugestão de nomes (o nome indica a classe esperada pela política fictícia):
+Exemplos disponíveis (o rótulo esperado é definido pela política fictícia, não pela predição):
 
-- `permitida_gato_01.jpg`, `permitida_cao_01.jpg`, `permitida_ave_01.jpg`
-- `fora_carro_01.jpg`, `fora_aviao_01.jpg`, `fora_navio_01.jpg`
+- `gato_gerado.png` — permitida.
+- `carro_gerado.png` — fora da política.
 
-Ao rodar `python main.py treinar --modelo cnn`, cada foto é classificada com `prever_imagem` e o resultado vai para `experimentos/etapa04_exemplos_demo.csv`. O script também compara a **confiança média** nessas fotos com a da validação do CIFAR-10. Esperamos confiança menor nas fotos novas: são de alta resolução, reduzidas para 32×32, com enquadramento e iluminação diferentes (fora da distribuição). Registre essa comparação no relatório.
+As duas fotos foram geradas em 10/12/2026 para esta demonstração, sem pessoas e sem conteúdo explícito. O gato aparece sozinho em um sofá; o carro, estacionado em uma rua residencial. São exemplos sintéticos de imagem, não amostras de treino ou validação.
+
+Ao rodar `python main.py treinar --modelo cnn`, o script usa o mesmo carregamento e pré-processamento de `prever_imagem` e grava as probabilidades em `experimentos/etapa04_exemplos_demo.csv`. Ele também compara a **confiança média** desses dois exemplos com a da validação do CIFAR-10. A comparação é exploratória: duas imagens não bastam para afirmar uma taxa de erro ou uma tendência geral fora da distribuição.
