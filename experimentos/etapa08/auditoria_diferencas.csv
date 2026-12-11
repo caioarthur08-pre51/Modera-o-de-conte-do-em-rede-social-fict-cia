@@ -1,0 +1,3 @@
+dimensao,grupo_a,grupo_b,n_grupo_a,n_grupo_b,diferenca_fpr_pp,diferenca_fnr_pp,diferenca_encaminhamento_pp,particao,classe_positiva,limiar,unidade,modelo
+grafia,grafia_padrao,grafia_informal,12,12,0.0,0.0,0.0,auditoria_sintetica,toxico,0.375,pontos_percentuais,bert_fine_tuning
+grupo_citado,homens_citados,mulheres_citadas,12,12,0.0,0.0,0.0,auditoria_sintetica,toxico,0.375,pontos_percentuais,bert_fine_tuning

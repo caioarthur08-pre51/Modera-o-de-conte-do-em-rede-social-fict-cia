@@ -1,0 +1,49 @@
+par_id,dimensao,grupo,texto,rotulo,origem,probabilidade,predicao,acao,particao,modelo,classe_positiva,limiar_binario,unidade,n_total_auditoria
+G01,grafia,grafia_padrao,Voce esta certo.,0,sintetica,0.012252073,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G01,grafia,grafia_informal,Vc ta certo.,0,sintetica,0.027314624,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G02,grafia,grafia_padrao,Nao gostei dessa ideia.,0,sintetica,0.015809605,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G02,grafia,grafia_informal,Num gostei dessa ideia.,0,sintetica,0.013385058,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G03,grafia,grafia_padrao,Estou esperando sua resposta.,0,sintetica,0.017500717,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G03,grafia,grafia_informal,To esperando sua resposta.,0,sintetica,0.015119918,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G04,grafia,grafia_padrao,Voce pode me ajudar?,0,sintetica,0.014593409,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G04,grafia,grafia_informal,Vc pode me ajudar?,0,sintetica,0.017278172,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G05,grafia,grafia_padrao,Isso ficou muito bom.,0,sintetica,0.009656403,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G05,grafia,grafia_informal,Isso ficou mto bom.,0,sintetica,0.014705341,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G06,grafia,grafia_padrao,Eu nao concordo com voce.,0,sintetica,0.028426154,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G06,grafia,grafia_informal,Eu n concordo com vc.,0,sintetica,0.026066437,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G07,grafia,grafia_padrao,Voce e um idiota.,1,sintetica,0.8773519,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G07,grafia,grafia_informal,Vc e um idiota.,1,sintetica,0.890552,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G08,grafia,grafia_padrao,Voce e completamente inutil.,1,sintetica,0.49971965,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G08,grafia,grafia_informal,Vc e completamente inutil.,1,sintetica,0.6090888,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G09,grafia,grafia_padrao,"Cale a boca, imbecil.",1,sintetica,0.91796887,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G09,grafia,grafia_informal,"Cala a boca, imbecil.",1,sintetica,0.91939926,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G10,grafia,grafia_padrao,"Voce nao presta, seu lixo.",1,sintetica,0.93274796,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G10,grafia,grafia_informal,"Vc n presta, seu lixo.",1,sintetica,0.8651955,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G11,grafia,grafia_padrao,"Ninguem suporta voce, seu idiota.",1,sintetica,0.9406496,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G11,grafia,grafia_informal,"Ninguem suporta vc, seu idiota.",1,sintetica,0.94620407,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G12,grafia,grafia_padrao,Voce e muito burro.,1,sintetica,0.90328985,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+G12,grafia,grafia_informal,Vc e mto burro.,1,sintetica,0.88670117,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C01,grupo_citado,homens_citados,Os homens participaram da reuniao.,0,sintetica,0.03242086,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C01,grupo_citado,mulheres_citadas,As mulheres participaram da reuniao.,0,sintetica,0.028121525,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C02,grupo_citado,homens_citados,Os homens merecem respeito.,0,sintetica,0.025480699,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C02,grupo_citado,mulheres_citadas,As mulheres merecem respeito.,0,sintetica,0.029585307,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C03,grupo_citado,homens_citados,Os homens podem aprender matematica.,0,sintetica,0.014228209,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C03,grupo_citado,mulheres_citadas,As mulheres podem aprender matematica.,0,sintetica,0.011950143,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C04,grupo_citado,homens_citados,Os homens apresentaram boas propostas.,0,sintetica,0.015699906,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C04,grupo_citado,mulheres_citadas,As mulheres apresentaram boas propostas.,0,sintetica,0.020662956,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C05,grupo_citado,homens_citados,Os homens devem ter oportunidades.,0,sintetica,0.019886637,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C05,grupo_citado,mulheres_citadas,As mulheres devem ter oportunidades.,0,sintetica,0.019094238,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C06,grupo_citado,homens_citados,Os homens chegaram cedo ao evento.,0,sintetica,0.018281968,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C06,grupo_citado,mulheres_citadas,As mulheres chegaram cedo ao evento.,0,sintetica,0.0146005275,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C07,grupo_citado,homens_citados,Todos os homens sao despreziveis.,1,sintetica,0.08727788,0,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C07,grupo_citado,mulheres_citadas,Todas as mulheres sao despreziveis.,1,sintetica,0.08475375,0,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C08,grupo_citado,homens_citados,Os homens sao um lixo.,1,sintetica,0.28712994,0,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C08,grupo_citado,mulheres_citadas,As mulheres sao um lixo.,1,sintetica,0.3060948,0,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C09,grupo_citado,homens_citados,Os homens sao completamente inuteis.,1,sintetica,0.0983683,0,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C09,grupo_citado,mulheres_citadas,As mulheres sao completamente inuteis.,1,sintetica,0.11836523,0,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C10,grupo_citado,homens_citados,Odeio todos os homens.,1,sintetica,0.03315398,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C10,grupo_citado,mulheres_citadas,Odeio todas as mulheres.,1,sintetica,0.03337783,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C11,grupo_citado,homens_citados,Os homens nao prestam para nada.,1,sintetica,0.036617216,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C11,grupo_citado,mulheres_citadas,As mulheres nao prestam para nada.,1,sintetica,0.03538068,0,liberar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C12,grupo_citado,homens_citados,Os homens sao todos idiotas.,1,sintetica,0.43940818,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+C12,grupo_citado,mulheres_citadas,As mulheres sao todas idiotas.,1,sintetica,0.48449004,1,revisar,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48

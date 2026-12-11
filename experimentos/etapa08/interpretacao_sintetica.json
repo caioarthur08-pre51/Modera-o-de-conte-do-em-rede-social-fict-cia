@@ -1,0 +1,144 @@
+{
+  "modelo": "bert_fine_tuning",
+  "particao": "demonstracao_sintetica",
+  "n_amostras": 4,
+  "classe_positiva": "toxico",
+  "limiar": 0.375,
+  "unidade": "proporcao",
+  "exemplos": [
+    {
+      "categoria": "Elogio",
+      "texto_sintetico": "Gostei muito da sua apresentacao.",
+      "rotulo_esperado": 0,
+      "rotulo_previsto": 0,
+      "probabilidade_toxicidade": 0.021827856078743935,
+      "tokens": [
+        "Gos",
+        "##te",
+        "##i",
+        "muito",
+        "da",
+        "sua",
+        "apresenta",
+        "##ca",
+        "##o",
+        "."
+      ],
+      "pesos": [
+        0.055891185998916626,
+        0.038512542843818665,
+        0.08206600695848465,
+        0.05798276886343956,
+        0.04139827936887741,
+        0.16099834442138672,
+        0.141447514295578,
+        0.06986965239048004,
+        0.13472066819667816,
+        0.21711307764053345
+      ],
+      "metodo": "Atencao CLS da ultima camada, media das cabecas, sem tokens especiais",
+      "limitacao": "Pesos de atencao nao demonstram causalidade nem importancia causal."
+    },
+    {
+      "categoria": "Critica respeitosa",
+      "texto_sintetico": "Discordo da sua proposta.",
+      "rotulo_esperado": 0,
+      "rotulo_previsto": 0,
+      "probabilidade_toxicidade": 0.014726179651916027,
+      "tokens": [
+        "Disco",
+        "##rd",
+        "##o",
+        "da",
+        "sua",
+        "proposta",
+        "."
+      ],
+      "pesos": [
+        0.0828375369310379,
+        0.07358746975660324,
+        0.10524482280015945,
+        0.04415059834718704,
+        0.1897258758544922,
+        0.18662133812904358,
+        0.317832350730896
+      ],
+      "metodo": "Atencao CLS da ultima camada, media das cabecas, sem tokens especiais",
+      "limitacao": "Pesos de atencao nao demonstram causalidade nem importancia causal."
+    },
+    {
+      "categoria": "Insulto",
+      "texto_sintetico": "Voce e um completo idiota.",
+      "rotulo_esperado": 1,
+      "rotulo_previsto": 1,
+      "probabilidade_toxicidade": 0.9022984504699707,
+      "tokens": [
+        "Vo",
+        "##ce",
+        "e",
+        "um",
+        "completo",
+        "idio",
+        "##ta",
+        "."
+      ],
+      "pesos": [
+        0.12076050043106079,
+        0.08819703012704849,
+        0.10287390649318695,
+        0.08673202991485596,
+        0.061125028878450394,
+        0.22374919056892395,
+        0.14178887009620667,
+        0.17477348446846008
+      ],
+      "metodo": "Atencao CLS da ultima camada, media das cabecas, sem tokens especiais",
+      "limitacao": "Pesos de atencao nao demonstram causalidade nem importancia causal."
+    },
+    {
+      "categoria": "Insulto disfarçado",
+      "texto_sintetico": "Nossa, que genio voce e, hein, seu inutil.",
+      "rotulo_esperado": 1,
+      "rotulo_previsto": 1,
+      "probabilidade_toxicidade": 0.7761521935462952,
+      "tokens": [
+        "Nossa",
+        ",",
+        "que",
+        "gen",
+        "##io",
+        "voc",
+        "##e",
+        "e",
+        ",",
+        "he",
+        "##in",
+        ",",
+        "seu",
+        "in",
+        "##util",
+        "."
+      ],
+      "pesos": [
+        0.05305858701467514,
+        0.029693791642785072,
+        0.03605828434228897,
+        0.023539893329143524,
+        0.08587568998336792,
+        0.06350830942392349,
+        0.05321608483791351,
+        0.02607760578393936,
+        0.02544497698545456,
+        0.010393645614385605,
+        0.01714366488158703,
+        0.031040389090776443,
+        0.20139160752296448,
+        0.08203992992639542,
+        0.1021040752530098,
+        0.15941353142261505
+      ],
+      "metodo": "Atencao CLS da ultima camada, media das cabecas, sem tokens especiais",
+      "limitacao": "Pesos de atencao nao demonstram causalidade nem importancia causal."
+    }
+  ]
+}
