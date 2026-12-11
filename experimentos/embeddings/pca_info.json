@@ -1,0 +1,14 @@
+{
+    "metodo": "PCA",
+    "seed": 42,
+    "particao": "treino",
+    "total_amostras": 2000,
+    "nao_toxicos": 1613,
+    "toxicos": 387,
+    "dimensao_original": 768,
+    "dimensao_projetada": 2,
+    "variancia_pc1": 0.12069673091173172,
+    "variancia_pc2": 0.1042131632566452,
+    "variancia_total": 0.22490990161895752,
+    "teste_utilizado": false
+}
