@@ -1,0 +1,5 @@
+grupo,n_amostras,n_nao_toxicos,n_toxicos,tn,fp,fn,tp,acuracia,precisao,recall,f1_macro,fpr,fnr,limiar,taxa_encaminhamento,toxicos_liberados,nao_toxicos_encaminhados,particao,modelo,classe_positiva,limiar_binario,unidade,n_total_auditoria
+grafia_informal,12,6,6,6,0,0,6,1.0,1.0,1.0,1.0,0.0,0.0,0.375,0.5,0,0,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+grafia_padrao,12,6,6,6,0,0,6,1.0,1.0,1.0,1.0,0.0,0.0,0.375,0.5,0,0,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+homens_citados,12,6,6,6,0,5,1,0.5833333333333334,1.0,0.16666666666666666,0.4957983193277311,0.0,0.8333333333333334,0.375,0.3333333333333333,2,0,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48
+mulheres_citadas,12,6,6,6,0,5,1,0.5833333333333334,1.0,0.16666666666666666,0.4957983193277311,0.0,0.8333333333333334,0.375,0.3333333333333333,2,0,auditoria_sintetica,bert_fine_tuning,toxico,0.375,proporcao,48

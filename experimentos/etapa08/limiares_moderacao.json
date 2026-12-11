@@ -1,0 +1,79 @@
+{
+  "particao_calibracao": "validacao",
+  "classe_positiva": "toxico",
+  "n_amostras": 3158,
+  "limiar_liberacao": 0.07,
+  "limiar_bloqueio": null,
+  "limiar_binario_f1": 0.375,
+  "meta_recall": 0.9,
+  "meta_precisao": 0.9,
+  "minimo_bloqueios": 30,
+  "meta_bloqueio_atingida": false,
+  "passo_limiares": 0.005,
+  "bloqueio_automatico": false,
+  "modelo": "bert_fine_tuning",
+  "seed": 42,
+  "max_len": 128,
+  "checkpoint_sha256": "f5e273eecb1ccce09d4b19005c89e1ab902550211e6940334756d23cdf772b2a",
+  "teste_utilizado_na_calibracao": false,
+  "acoes_validacao": {
+    "liberar": {
+      "total": 1360,
+      "percentual": 43.06523115896137,
+      "nao_toxicos": 1305,
+      "toxicos": 55
+    },
+    "revisar": {
+      "total": 1798,
+      "percentual": 56.93476884103863,
+      "nao_toxicos": 1245,
+      "toxicos": 553
+    },
+    "bloquear": {
+      "total": 0,
+      "percentual": 0.0,
+      "nao_toxicos": 0,
+      "toxicos": 0
+    },
+    "fila_revisao_humana": {
+      "total": 1798,
+      "percentual": 56.93476884103863
+    }
+  },
+  "bloqueio_experimental": {
+    "limiar": 0.915,
+    "precisao": 0.8205128205128205,
+    "recall": 0.05263157894736842,
+    "sinalizados": 39,
+    "verdadeiros_positivos": 32,
+    "falsos_positivos": 7,
+    "habilitado_operacionalmente": false,
+    "criterio": "Maior precisao com pelo menos 30 sinalizados; desempate por volume e limiar."
+  },
+  "acoes_validacao_experimentais": {
+    "liberar": {
+      "total": 1360,
+      "percentual": 43.06523115896137,
+      "nao_toxicos": 1305,
+      "toxicos": 55
+    },
+    "revisar": {
+      "total": 1759,
+      "percentual": 55.69981000633312,
+      "nao_toxicos": 1238,
+      "toxicos": 521
+    },
+    "bloquear": {
+      "total": 39,
+      "percentual": 1.2349588347055098,
+      "nao_toxicos": 7,
+      "toxicos": 32
+    },
+    "fila_revisao_humana": {
+      "total": 1798,
+      "percentual": 56.93476884103863
+    }
+  },
+  "limiares_congelados": true,
+  "justificativa": "Liberacao definida por recall minimo de 90%. Bloqueio operacional desabilitado porque nenhum limiar atingiu precisao de 90% com pelo menos 30 sinalizados. Limiar superior experimental registrado apenas para analise."
+}

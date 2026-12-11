@@ -1,0 +1,5 @@
+tipo,rotulo_real,rotulo_previsto,probabilidade_toxicidade,probabilidade_interpretacao,total_tokens,particao,modelo,limiar,classe_positiva,n_validacao
+verdadeiro_positivo,1,1,0.8760137557983398,0.8760137557983398,37,validacao,bert_fine_tuning,0.375,toxico,3158
+verdadeiro_negativo,0,0,0.06542567163705826,0.06542576104402542,23,validacao,bert_fine_tuning,0.375,toxico,3158
+falso_positivo,0,1,0.42723363637924194,0.4272339940071106,46,validacao,bert_fine_tuning,0.375,toxico,3158
+falso_negativo,1,0,0.3257955312728882,0.3257957398891449,48,validacao,bert_fine_tuning,0.375,toxico,3158
