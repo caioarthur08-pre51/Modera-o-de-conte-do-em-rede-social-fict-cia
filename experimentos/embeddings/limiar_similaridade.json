@@ -1,0 +1,27 @@
+{
+    "modelo": "BERTimbau fine_tuning",
+    "checkpoint_sha256": "f5e273eecb1ccce09d4b19005c89e1ab902550211e6940334756d23cdf772b2a",
+    "pooling": "mean_tokens_validos_incluindo_cls_sep",
+    "normalizacao": "L2",
+    "metrica": "similaridade_cosseno",
+    "origem_calibracao": "pares_sinteticos",
+    "total_pares": 40,
+    "criterio": "maximo F1, precisao e limiar",
+    "limiar": 0.855,
+    "precisao": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "acuracia": 0.75,
+    "matriz_confusao": [
+        [
+            10,
+            10
+        ],
+        [
+            0,
+            20
+        ]
+    ],
+    "particao_indice": "treino",
+    "particao_teste_utilizada": false
+}
