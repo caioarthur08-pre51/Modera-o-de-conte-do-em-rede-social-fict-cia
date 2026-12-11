@@ -1,64 +1,107 @@
 # Moderação de conteúdo em rede social fictícia
 
-Projeto acadêmico do Tema 5 de Deep Learning e Machine Learning. A aplicação final deverá classificar comentários em português, identificar imagens fora da política de uma plataforma fictícia e encaminhar casos incertos à revisão humana. As etapas 01–03 já estabeleceram o contrato, prepararam os dados e executaram os fundamentos em NumPy. A etapa 04 implementa a classificação de imagens; texto, fluxo de moderação e avaliação final pertencem às etapas seguintes.
+Projeto acadêmico do Tema 5 (AV3). A CLI classifica comentários em português,
+classifica imagens segundo a política fictícia de uma rede de fotos de pets e
+encaminha casos incertos à revisão humana. Na política de imagens, gato, cão e
+ave são permitidos; as demais classes neutras do CIFAR-10 ficam fora do tema.
+Isso não as torna ofensivas ou perigosas.
 
-## Escopo fixado
+Equipe: Caio Rocha, Guilherme Almeida, Letícia Costa e Larissa Costa.
+Repositório coordenado por Caio Rocha. O histórico de commits registra
+contribuições dos quatro integrantes.
 
-- **Texto:** classificação binária de toxicidade. A etapa 02 documenta a fonte ToLD-Br, a conversão dos rótulos, a substituição de identificadores e as divisões em `dados/README.md`.
-- **Imagem:** a plataforma fictícia aceita fotos de gatos, cães e aves. As outras classes do CIFAR-10 são `fora_da_politica`, o que não significa conteúdo perigoso ou ofensivo.
-- **Contas:** atributos e rótulos de bots serão sintéticos.
-- **Complementar:** fila persistente de revisão humana para casos de baixa confiança. O fluxo simples de encaminhamento faz parte do tema; a fila com decisão registrada é a funcionalidade complementar.
-- **Interface:** linha de comando em Python. `main.py` apenas orquestra módulos; não há requisito de site ou API.
+## Produtos da entrega
 
-Os cinco itens obrigatórios da ementa, testes, relatórios e defesa estão mapeados em [docs/MATRIZ_REQUISITOS.md](docs/MATRIZ_REQUISITOS.md). As instruções de cada etapa estão no [plano do Notion](https://app.notion.com/p/41ce84185835809ba897f8be30b046cf).
+- Código e instruções neste repositório, com `requirements.txt`.
+- Testes em `testes/`.
+- [Relatório de experimentos](relatorios/relatorio_experimentos.pdf), com tabelas e gráficos separados.
+- [Relatório técnico](relatorios/relatorio_tecnico.pdf), com 10 páginas.
 
-## Ambiente
+Os dados reais de texto, o vocabulário derivado deles e os checkpoints grandes
+de texto não entram no Git. A CNN selecionada está em
+`modelos_salvos/cnn_tf.keras`. Os scripts regeneram a LSTM da demonstração
+local e suas configurações. Resultados históricos do BERTimbau estão
+documentados, mas seu checkpoint original não foi incluído neste checkout.
 
-Use Python 3.12. No Windows:
+## Instalação e primeira execução
+
+Python 3.12. No Windows PowerShell, a partir da raiz do projeto:
 
 ```powershell
 uv venv --python 3.12
 uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+.venv\Scripts\python.exe main.py preparar-dados --conjuntos toldbr
+.venv\Scripts\python.exe -m treino.treinar_demo_etapa09
+.venv\Scripts\python.exe main.py demonstrar --texto "Hoje gostei da foto" --imagem dados\amostras\imagens\gato_gerado.png
+.venv\Scripts\python.exe main.py fila listar
+.venv\Scripts\python.exe main.py fila decidir --id ID_EXIBIDO --decisao liberar
+```
+
+`preparar-dados` baixa o ToLD-Br na revisão fixada e verifica SHA-256; exige
+internet nessa preparação. O treinamento da LSTM gera
+`modelos_salvos/lstm_tf.keras`, `pipeline_lstm.json` e limiares da validação.
+Depois de preparados os artefatos, a demonstração ocorre localmente, sem API
+ou notebook. Para testar apenas a CNN, use `demonstrar --imagem ...`.
+O `--modelo auto` seleciona BERT quando o checkpoint original correto está
+presente; caso contrário usa a LSTM regenerada. A CLI rejeita pesos cujo SHA-256
+não combine com os limiares. `--modelo bert` exige o checkpoint original.
+
+Para uma fila separada durante ensaios, defina `MODERACAO_FILA_DB` para um
+caminho SQLite próprio. A fila guarda somente ID sintético, tipo,
+probabilidade, motivo, estado e decisão; não guarda texto ou imagem. Use
+`fila listar --estado todos` para ver resolvidos. A decisão humana aceita
+`liberar` ou `restringir`.
+
+## Reprodução e testes
+
+```powershell
+.venv\Scripts\python.exe -m pytest testes -q
+.venv\Scripts\python.exe -m avaliacao.calibrar_imagem_etapa09
 .venv\Scripts\python.exe main.py --help
 ```
 
-Em Colab, use uma sessão com Python 3.12 (versão de ambiente 2026.01), instale as versões de `requirements.txt` e registre a GPU e as versões realmente usadas no experimento. A etapa 04 usa GPU T4 para o treino do CIFAR-10.
+A calibração da imagem requer o CIFAR-10 local; o script baixa e confere o
+pacote oficial quando necessário. Os índices da validação estão versionados.
+Para treinar os demais modelos, use `main.py treinar --modelo bots|cnn|lstm-tf|lstm-torch|bert`
+e consulte [reprodução das etapas 05–06](docs/reproducao_etapas05_06.md).
+Resultados e gráficos estão em `experimentos/`. Use
+`python relatorios/gerar_relatorios.py` com ReportLab para reconstruir os PDFs.
 
-O módulo `treino/semente.py` fixa a semente padrão `42` para `random`, NumPy e, quando instalados, TensorFlow e PyTorch. Toda execução experimental deverá registrar semente, versões, dispositivo, partição e tempo em `experimentos/resultados.csv`.
+## Defesa oral
 
-## Contrato da linha de comando
+Após a aprovação interna dos quatro produtos, foram preparados três roteiros
+por cor e três versões com embasamento aprofundado em `relatorios/`. Eles não
+atribuem cores a integrantes. Amarelo cobre a demonstração de 5 minutos;
+laranja e azul dividem os 7 minutos técnicos. As falas têm quatro blocos de
+aproximadamente 50 segundos por cor, com pausas operacionais indicadas. Nos
+8 minutos finais de arguição, **os quatro integrantes devem estar presentes e
+responder ao menos uma pergunta**, conforme o PDF do professor.
 
-`python main.py --help` apresenta os comandos. Preparação de dados e treinos de bots e imagens já estão conectados; os demais comandos permanecem como contrato para as etapas seguintes:
+O [prompt usado para preparar a defesa](docs/PROMPT_DEFESA_ORAL.md) exige ler
+os artefatos finais e proíbe números inventados. O
+[guia de arguição individual](docs/GUIA_ARGUICAO_INDIVIDUAL.md) traz as funções
+e linhas de código que todos devem saber localizar. Os PDFs podem ser
+regenerados com `python relatorios/gerar_defesas.py`.
 
-| Comando | Finalidade | Etapa de implementação |
-| --- | --- | --- |
-| `python main.py preparar-dados` | Obter, documentar e dividir dados | 02 |
-| `python main.py treinar --modelo bots` | Treinar perceptron/MLP de bots | 03 |
-| `python main.py treinar --modelo cnn` | Treinar CNN e baseline de imagem | 04 |
-| `python main.py treinar --modelo lstm-tf` | Treinar LSTM em TensorFlow | 05 |
-| `python main.py treinar --modelo lstm-torch` | Treinar LSTM em PyTorch | 05 |
-| `python main.py treinar --modelo bert` | Comparar as três estratégias de transferência | 06 |
-| `python main.py avaliar --modelo NOME` | Calcular métricas e gerar evidências | 08 |
-| `python main.py demonstrar --texto "..." --imagem CAMINHO` | Inferência ao vivo e encaminhamento | 09 |
-| `python main.py fila listar` | Ver casos pendentes | 09 |
+A LSTM da demonstração tem seed 42, early stopping e limiares escolhidos só na
+validação; o teste é usado uma vez para a avaliação final. O BERTimbau da etapa
+08 usou outra execução e outro checkpoint. Compare métricas de modelos e
+partições correspondentes; as latências de laboratório não são estimativas de
+capacidade de produção. Consulte [matriz de requisitos](docs/MATRIZ_REQUISITOS.md)
+e [Model Card](MODEL_CARD.md).
 
-O contrato pode receber parâmetros adicionais quando os módulos forem implementados. Os nomes acima devem permanecer estáveis para a demonstração e o README final.
+## Demonstração e limites
 
-## Estrutura
+`main.py` apenas orquestra. `dados/` trata proveniência e preparação;
+`fundamentos/` contém perceptron e MLP NumPy; `modelos/` contém CNN, LSTMs,
+BERTimbau e embeddings; `avaliacao/` calcula métricas e limiares;
+`dominio/` aplica a política e mantém a fila. O texto recebe probabilidade
+de toxicidade e vai para revisão acima da faixa de liberação. Bloqueio textual
+automático está desligado porque a precisão alvo não foi atingida. Uma imagem
+com baixa confiança vai à fila; imagem neutra fora do tema pode ser restrita
+pela política fictícia.
 
-- `dados/`: proveniência, licença/termos, rótulos e divisões. Dados brutos não são versionados.
-- `dominio/`: política fictícia e, depois, decisões de moderação.
-- `fundamentos/`: perceptron e MLP feitos somente com NumPy.
-- `modelos/`: CNN, LSTM, Transformer/fine-tuning e embeddings.
-- `treino/`: semente e laços de treino.
-- `avaliacao/`: métricas, interpretação e análise de viés.
-- `experimentos/`: resultados e gráficos reproduzíveis.
-- `modelos_salvos/`: pesos finais ou instruções e script para regenerá-los.
-- `notebooks/`: somente exploração e visualização.
-- `testes/`: testes automatizados dos componentes exigidos.
-
-## Regras de trabalho
-
-Dividir treino, validação e teste **antes** de pré-processar; ajustar vocabulário, escala, aumento de dados e limiares sem usar o teste. O teste só entra na avaliação final. Não versionar dados pessoais, comentários ofensivos reais ou cópias brutas dos conjuntos. Os experimentos precisam ser reproduzíveis com tolerância de ±1 ponto percentual. Todos os integrantes devem contribuir em commits e ser capazes de explicar qualquer módulo.
-
-O relatório final declarará o apoio de IA usado no projeto. Até a etapa 04, Codex auxiliou na organização do escopo, na revisão dos dados e do código, na correção do aumento de imagens, na produção de duas imagens neutras de demonstração e na execução do treino de imagem. Os dados de treino e validação são do CIFAR-10; as imagens geradas são somente exemplos externos para a demonstração.
+Exemplos de demonstração são sintéticos e imagens neutras. A aplicação não é
+adequada a moderação real sem avaliação, revisão de vieses, controle de acesso,
+recursos dos usuários e estudo de escala. O relatório e o Model Card explicam
+erros, limitações, licenças, modelos pré-treinados e uso de IA no desenvolvimento.

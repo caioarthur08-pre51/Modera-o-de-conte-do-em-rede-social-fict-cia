@@ -384,3 +384,26 @@ checkpoints e as configuracoes originais.
 
 Foram aprovados 113 testes automatizados
 do repositorio, executados em CPU.
+
+## 16. Integracao operacional da etapa 09
+
+O checkpoint BERTimbau avaliado acima nao esta neste checkout. Para a
+demonstracao local, a etapa 09 treina uma nova LSTM TensorFlow com os mesmos
+dados separados, seed 42 e parada antecipada. Seus resultados nao substituem
+os resultados historicos do BERTimbau: F1 toxica 0,4964 na validacao e 0,5100
+no teste, AUC 0,7731 no teste. O limiar binario escolhido na validacao foi
+0,255, e o limiar de liberacao foi 0,08. No teste, 813 comentarios foram
+liberados e 2.344 encaminhados a revisao; bloqueio textual automatico segue
+desligado. Fonte: `experimentos/etapa09/lstm_tf_demo_resultado.json` e
+`limiares_lstm_tf.json`.
+
+Para imagens, a revisao e acionada se a confianca maxima ficar abaixo de
+0,632745. A regra escolheu 500 das 5.000 imagens da validacao. Nesse grupo,
+48,6% das classificacoes estavam erradas, contra 10,31% nas demais. O teste
+nao foi usado para escolher essa faixa. Fonte:
+`experimentos/etapa09/limiar_imagem.json`.
+
+A fila local SQLite registra apenas ID sintetico, tipo, probabilidade,
+motivo, estado e decisao. Nao guarda texto bruto nem imagem. A CLI nao e uma
+plataforma de moderacao real: faltam autenticacao, controle de acesso,
+auditoria operacional e calibracao em dados de producao.

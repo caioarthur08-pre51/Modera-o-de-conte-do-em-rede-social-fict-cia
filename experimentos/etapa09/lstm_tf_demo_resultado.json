@@ -1,0 +1,98 @@
+{
+  "modelo": "lstm_tf_demo_etapa09",
+  "seed": 42,
+  "n_treino": 14682,
+  "n_validacao": 3158,
+  "n_teste": 3157,
+  "epocas_executadas": 3,
+  "tempo_treino_s": 28.565033999999287,
+  "parametros": 2609473,
+  "versoes": {
+    "tensorflow": "2.18.0",
+    "numpy": "1.26.4"
+  },
+  "dispositivo": "CPU",
+  "checkpoint_sha256": "dc30bf5484c683db26d61edf299590550353c43b7d00a8ab8a3ffeded2444698",
+  "historico": {
+    "accuracy": [
+      0.8142623901367188,
+      0.8662307858467102,
+      0.91642826795578
+    ],
+    "loss": [
+      0.46658048033714294,
+      0.32286468148231506,
+      0.21629026532173157
+    ],
+    "val_accuracy": [
+      0.8305889964103699,
+      0.8252058029174805,
+      0.8052564859390259
+    ],
+    "val_loss": [
+      0.4134094715118408,
+      0.43641987442970276,
+      0.5176881551742554
+    ]
+  },
+  "metricas_validacao": {
+    "acuracia": 0.7995566814439519,
+    "precisao": 0.48073959938366717,
+    "recall": 0.5131578947368421,
+    "f1_toxica": 0.4964200477326969,
+    "f1_macro": 0.6856482527653404,
+    "auc": 0.7579653637770898,
+    "matriz_confusao": [
+      [
+        2213,
+        337
+      ],
+      [
+        296,
+        312
+      ]
+    ]
+  },
+  "metricas_teste": {
+    "acuracia": 0.7979094076655052,
+    "precisao": 0.4804630969609262,
+    "recall": 0.5433715220949263,
+    "f1_toxica": 0.5099846390168971,
+    "f1_macro": 0.6913450729003081,
+    "auc": 0.7731437137681392,
+    "matriz_confusao": [
+      [
+        2187,
+        359
+      ],
+      [
+        279,
+        332
+      ]
+    ]
+  },
+  "acoes_teste": {
+    "liberar": {
+      "total": 813,
+      "percentual": 25.7522964840038,
+      "nao_toxicos": 765,
+      "toxicos": 48
+    },
+    "revisar": {
+      "total": 2344,
+      "percentual": 74.24770351599619,
+      "nao_toxicos": 1781,
+      "toxicos": 563
+    },
+    "bloquear": {
+      "total": 0,
+      "percentual": 0.0,
+      "nao_toxicos": 0,
+      "toxicos": 0
+    },
+    "fila_revisao_humana": {
+      "total": 2344,
+      "percentual": 74.24770351599619
+    }
+  }
+}

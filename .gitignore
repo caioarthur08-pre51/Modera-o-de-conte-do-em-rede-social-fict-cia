@@ -9,6 +9,7 @@ __pycache__/
 dados/brutos/
 dados/processados/
 dados/downloads/
+dados/locais/
 
 # Checkpoints grandes exigem um script de regeneração versionado.
 modelos_salvos/*.pt

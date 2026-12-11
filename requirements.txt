@@ -10,3 +10,4 @@ keras==3.7.0
 torch==2.5.1
 transformers==4.46.3
 pytest==8.3.4
+reportlab==5.1.0

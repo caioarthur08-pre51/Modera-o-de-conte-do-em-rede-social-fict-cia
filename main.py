@@ -1,10 +1,14 @@
 """Entrada de linha de comando; a lógica dos modelos fica nos módulos."""
 
 import argparse
+import json
+import os
+import sys
 from collections.abc import Sequence
 
 
 MODELOS = ("bots", "cnn", "lstm-tf", "lstm-torch", "bert")
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
 
 
 def criar_parser() -> argparse.ArgumentParser:
@@ -50,8 +54,8 @@ def criar_parser() -> argparse.ArgumentParser:
 
     demonstrar.add_argument(
         "--modelo",
-        choices=("lstm-tf", "lstm-torch", "bert"),
-        default="bert"
+        choices=("auto", "lstm-tf", "bert"),
+        default="auto"
     )
 
     demonstrar.add_argument(
@@ -69,6 +73,9 @@ def criar_parser() -> argparse.ArgumentParser:
 
     fila = comandos.add_parser("fila", help="Consultar a fila de revisão humana")
     fila.add_argument("acao", choices=("listar", "decidir"))
+    fila.add_argument("--id", help="ID sintético do caso")
+    fila.add_argument("--decisao", choices=("liberar", "restringir"))
+    fila.add_argument("--estado", choices=("pendente", "resolvido", "todos"), default="pendente")
     return parser
 
 
@@ -134,30 +141,34 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         return 0
 
-    if (
-        args.comando == "demonstrar"
-        and args.texto is not None
-        and args.imagem is None
-    ):
-        from avaliacao.operacoes_textuais import demonstrar_textual
-
-        limiar = args.limiar
-
-        if limiar is None:
-            limiar = (
-                0.35
-                if args.modelo == "bert"
-                and args.estrategia == "fine_tuning"
-                else 0.5
-            )
-
-        demonstrar_textual(
-            texto=args.texto,
-            modelo=args.modelo,
-            estrategia=args.estrategia,
-            limiar=limiar
-        )
-
+    if args.comando == "demonstrar":
+        if args.texto is None and args.imagem is None:
+            parser.error("Informe --texto, --imagem ou ambos.")
+        if args.estrategia != "fine_tuning":
+            parser.error("A demonstração operacional usa somente fine_tuning quando o modelo é BERT.")
+        if args.limiar is not None:
+            parser.error("A demonstração usa limiares calibrados na validação; omita --limiar.")
+        from dominio.fluxo_moderacao import inferir_imagem, inferir_texto
+        try:
+            saidas = []
+            if args.texto is not None:
+                saidas.append(inferir_texto(args.texto, args.modelo))
+            if args.imagem is not None:
+                saidas.append(inferir_imagem(args.imagem))
+            print(json.dumps(saidas, indent=2, ensure_ascii=False))
+            return 0
+        except (FileNotFoundError, ValueError, OSError) as erro:
+            parser.error(str(erro))
+    if args.comando == "fila":
+        from dominio.fila_revisao import decidir, listar
+        if args.acao == "listar":
+            print(json.dumps(listar(estado=args.estado), indent=2, ensure_ascii=False))
+            return 0
+        if not args.id or not args.decisao:
+            parser.error("fila decidir exige --id e --decisao.")
+        if not decidir(args.id, args.decisao):
+            parser.error("Caso inexistente ou já resolvido.")
+        print(f"Caso {args.id} resolvido: {args.decisao}")
         return 0
 
     parser.error(
@@ -168,4 +179,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    if sys.stdout.encoding.lower() != "utf-8":
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     raise SystemExit(main())

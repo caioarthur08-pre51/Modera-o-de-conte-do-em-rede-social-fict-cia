@@ -1,0 +1,42 @@
+{
+  "particao_calibracao": "validacao",
+  "classe_positiva": "toxico",
+  "n_amostras": 3158,
+  "limiar_liberacao": 0.08,
+  "limiar_bloqueio": null,
+  "limiar_binario_f1": 0.255,
+  "meta_recall": 0.9,
+  "meta_precisao": 0.9,
+  "minimo_bloqueios": 30,
+  "meta_bloqueio_atingida": false,
+  "passo_limiares": 0.005,
+  "bloqueio_automatico": false,
+  "modelo": "lstm_tf",
+  "seed": 42,
+  "checkpoint_sha256": "dc30bf5484c683db26d61edf299590550353c43b7d00a8ab8a3ffeded2444698",
+  "teste_utilizado_na_calibracao": false,
+  "acoes_validacao": {
+    "liberar": {
+      "total": 899,
+      "percentual": 28.467384420519316,
+      "nao_toxicos": 840,
+      "toxicos": 59
+    },
+    "revisar": {
+      "total": 2259,
+      "percentual": 71.53261557948069,
+      "nao_toxicos": 1710,
+      "toxicos": 549
+    },
+    "bloquear": {
+      "total": 0,
+      "percentual": 0.0,
+      "nao_toxicos": 0,
+      "toxicos": 0
+    },
+    "fila_revisao_humana": {
+      "total": 2259,
+      "percentual": 71.53261557948069
+    }
+  }
+}

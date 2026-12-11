@@ -1,0 +1,23 @@
+{
+  "modelo": "lstm_tf_demo_etapa09",
+  "ambiente": "Windows, Python 3.12, TensorFlow 2.18.0, NumPy 1.26.4, CPU",
+  "seed": 42,
+  "protocolo": "mesmo script e mesmas particoes ToLD-Br; duas execucoes completas; early stopping",
+  "primeira_execucao": {
+    "checkpoint_sha256": "e22d97ddc653564ae85806fd354b790f10210b4ddd397068ab3afa76b14228c7",
+    "epocas": 3,
+    "f1_toxica_validacao": 0.4964200477326969,
+    "f1_toxica_teste": 0.5099846390168971,
+    "auc_teste": 0.7731437137681392
+  },
+  "segunda_execucao": {
+    "checkpoint_sha256": "dc30bf5484c683db26d61edf299590550353c43b7d00a8ab8a3ffeded2444698",
+    "epocas": 3,
+    "f1_toxica_validacao": 0.4964200477326969,
+    "f1_toxica_teste": 0.5099846390168971,
+    "auc_teste": 0.7731437137681392
+  },
+  "diferenca_f1_teste_pontos_percentuais": 0.0,
+  "tolerancia_exigida_pontos_percentuais": 1.0,
+  "observacao": "Os hashes do arquivo Keras diferem; as metricas calculadas a partir dos pesos coincidem. Os artefatos publicados correspondem a segunda execucao."
+}

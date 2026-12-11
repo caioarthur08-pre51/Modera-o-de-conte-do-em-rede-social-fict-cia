@@ -1,0 +1,13 @@
+{
+  "modelo": "cnn_tf",
+  "particao_calibracao": "validacao",
+  "n_amostras": 5000,
+  "limiar_classe_permitida": 0.5,
+  "limiar_confianca_revisao": 0.6327452242374421,
+  "fracao_revisao_alvo": 0.1,
+  "casos_revisao": 500,
+  "taxa_erro_revisao": 0.486,
+  "taxa_erro_restante": 0.10311111111111111,
+  "checkpoint_sha256": "914fb4181336f9dc83657190c1534e125a26bb1b0f5f25ef495ef0adee6c4525",
+  "teste_utilizado_na_calibracao": false
+}
