@@ -1,0 +1,41 @@
+texto_a,texto_b,rotulo,similaridade,predicao,acerto
+Gostei muito da apresentação.,Adorei a apresentação.,1,0.9442154,1,True
+O atendimento foi excelente.,Fui muito bem atendido.,1,0.89843506,1,True
+A reunião foi cancelada.,Cancelaram a reunião.,1,0.89329463,1,True
+O produto chegou com atraso.,A entrega do produto atrasou.,1,0.9429954,1,True
+Não concordo com essa decisão.,Discordo dessa decisão.,1,0.9149426,1,True
+O filme foi muito divertido.,Achei o filme bastante engraçado.,1,0.8781629,1,True
+Precisamos melhorar a comunicação.,Nossa comunicação precisa melhorar.,1,0.9390902,1,True
+A internet está muito lenta.,A conexão está bastante devagar.,1,0.90844357,1,True
+O evento começa amanhã.,Amanhã será o início do evento.,1,0.9246201,1,True
+A comida estava deliciosa.,A refeição estava muito saborosa.,1,0.9638976,1,True
+O aplicativo apresenta muitos erros.,O aplicativo está cheio de falhas.,1,0.92864275,1,True
+A professora explicou muito bem.,A explicação da professora foi excelente.,1,0.92924154,1,True
+O preço está muito alto.,Achei o valor bastante caro.,1,0.85520405,1,True
+Não consegui acessar minha conta.,Estou sem conseguir entrar na minha conta.,1,0.91832864,1,True
+A equipe realizou um ótimo trabalho.,O trabalho da equipe foi excelente.,1,0.9587294,1,True
+A biblioteca fecha às seis.,A biblioteca encerra o atendimento às seis.,1,0.90193504,1,True
+O treinamento foi muito útil.,O treinamento ajudou bastante.,1,0.93048424,1,True
+O ônibus demorou para chegar.,O ônibus chegou com atraso.,1,0.88128793,1,True
+Essa proposta precisa de ajustes.,É necessário ajustar essa proposta.,1,0.93543243,1,True
+A inscrição termina na sexta-feira.,Sexta-feira é o último dia de inscrição.,1,0.9004313,1,True
+O cachorro dormiu no sofá.,A reunião começa às oito.,0,0.62170863,0,True
+Comprei um livro de matemática.,A estrada está interditada.,0,0.6600733,0,True
+A receita leva três ovos.,O computador precisa de atualização.,0,0.5890256,0,True
+O jardim está florido.,O campeonato terminou ontem.,0,0.71466726,0,True
+A música estava muito alta.,O documento foi assinado.,0,0.6834159,0,True
+A piscina está fechada.,O professor corrigiu as provas.,0,0.73440254,0,True
+O celular ficou sem bateria.,A padaria vende pão integral.,0,0.60165,0,True
+O avião pousou cedo.,A criança desenhou uma árvore.,0,0.7074245,0,True
+A loja vende roupas.,O gato está dormindo.,0,0.6707851,0,True
+A bicicleta precisa de reparos.,O curso oferece certificado.,0,0.68783426,0,True
+O atendimento foi excelente.,O atendimento foi péssimo.,0,0.922984,1,False
+A reunião foi cancelada.,A reunião foi confirmada.,0,0.92753166,1,False
+Concordo com essa proposta.,Não concordo com essa proposta.,0,0.94778454,1,False
+O produto chegou no prazo.,O produto chegou atrasado.,0,0.92333,1,False
+O filme foi muito bom.,O filme foi muito ruim.,0,0.93912315,1,False
+A inscrição está aberta.,A inscrição está encerrada.,0,0.943635,1,False
+O aplicativo funciona perfeitamente.,O aplicativo não funciona.,0,0.92199767,1,False
+A escola terá aula amanhã.,A escola não terá aula amanhã.,0,0.96871006,1,False
+O preço do produto aumentou.,O preço do produto diminuiu.,0,0.98444796,1,False
+O pagamento foi aprovado.,O pagamento foi recusado.,0,0.89737374,1,False

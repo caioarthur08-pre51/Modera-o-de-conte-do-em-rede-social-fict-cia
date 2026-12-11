@@ -1,0 +1,114 @@
+{
+    "etapa": "07",
+    "modelo": "BERTimbau fine_tuning",
+    "checkpoint_sha256": "f5e273eecb1ccce09d4b19005c89e1ab902550211e6940334756d23cdf772b2a",
+    "seed": 42,
+    "dimensao_embeddings": 768,
+    "pooling": "mean_tokens_validos_incluindo_cls_sep",
+    "normalizacao": "L2",
+    "particao_indice": "treino",
+    "total_indexado": 14682,
+    "tempo_extracao_segundos": 92.75430143999984,
+    "tamanho_indice_mib": 39.99039173126221,
+    "limiar_similaridade": 0.855,
+    "calibracao": {
+        "modelo": "BERTimbau fine_tuning",
+        "checkpoint_sha256": "f5e273eecb1ccce09d4b19005c89e1ab902550211e6940334756d23cdf772b2a",
+        "pooling": "mean_tokens_validos_incluindo_cls_sep",
+        "normalizacao": "L2",
+        "metrica": "similaridade_cosseno",
+        "origem_calibracao": "pares_sinteticos",
+        "total_pares": 40,
+        "criterio": "maximo F1, precisao e limiar",
+        "limiar": 0.855,
+        "precisao": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "acuracia": 0.75,
+        "matriz_confusao": [
+            [
+                10,
+                10
+            ],
+            [
+                0,
+                20
+            ]
+        ],
+        "particao_indice": "treino",
+        "particao_teste_utilizada": false
+    },
+    "tempo_consulta_ms": 28.52221200009808,
+    "demonstracao_sintetica": {
+        "consulta": "O parque vai abrir no domingo.",
+        "resultados": [
+            {
+                "id": "S01",
+                "similaridade": 0.9619505405426025,
+                "acima_do_limiar": true,
+                "acao": "revisao_humana",
+                "texto": "O parque estará aberto no domingo."
+            },
+            {
+                "id": "S03",
+                "similaridade": 0.9440826773643494,
+                "acima_do_limiar": true,
+                "acao": "revisao_humana",
+                "texto": "O parque estará fechado no domingo."
+            },
+            {
+                "id": "S02",
+                "similaridade": 0.9133185148239136,
+                "acima_do_limiar": true,
+                "acao": "revisao_humana",
+                "texto": "O parque funcionará normalmente no domingo."
+            },
+            {
+                "id": "S08",
+                "similaridade": 0.7759050130844116,
+                "acima_do_limiar": false,
+                "acao": "revisao_humana",
+                "texto": "O aeroporto inaugurou um novo terminal."
+            },
+            {
+                "id": "S07",
+                "similaridade": 0.769783616065979,
+                "acima_do_limiar": false,
+                "acao": "revisao_humana",
+                "texto": "A biblioteca recebeu novos livros."
+            }
+        ]
+    },
+    "pca": {
+        "metodo": "PCA",
+        "seed": 42,
+        "particao": "treino",
+        "total_amostras": 2000,
+        "nao_toxicos": 1613,
+        "toxicos": 387,
+        "dimensao_original": 768,
+        "dimensao_projetada": 2,
+        "variancia_pc1": 0.12069673091173172,
+        "variancia_pc2": 0.1042131632566452,
+        "variancia_total": 0.22490990161895752,
+        "teste_utilizado": false
+    },
+    "ambiente": {
+        "python": "3.12.12",
+        "torch": "2.5.1+cu124",
+        "transformers": "4.46.3",
+        "scikit_learn": "1.5.2",
+        "dispositivo": "cuda",
+        "gpu": "Tesla T4"
+    },
+    "limitacoes": [
+        "Modelo ajustado para toxicidade, nao para similaridade.",
+        "Dificuldade com negacoes e sentidos opostos.",
+        "Calibracao baseada em apenas 40 pares sinteticos.",
+        "Metricas de calibracao nao representam avaliacao independente.",
+        "Similaridade nao comprova autoria ou campanha coordenada.",
+        "Resultados destinados exclusivamente a revisao humana.",
+        "A projecao PCA perde informacao do espaco original."
+    ],
+    "particao_teste_utilizada": false
+}
