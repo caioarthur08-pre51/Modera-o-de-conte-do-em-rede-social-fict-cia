@@ -1,0 +1,66 @@
+{
+  "modelo": "bert_aleatorio",
+  "estrategia": "aleatorio",
+  "model_id": "neuralmind/bert-base-portuguese-cased",
+  "revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+  "licenca": "MIT",
+  "seed": 42,
+  "epocas": 3,
+  "batch_size": 16,
+  "max_len": 128,
+  "learning_rate": 0.0001,
+  "limiar": 0.5,
+  "particao": "validacao",
+  "n_amostras": 3158,
+  "dispositivo": "cuda",
+  "versoes": "python=3.12.12;torch=2.5.1;transformers=4.46.3;numpy=1.26.4;scikit-learn=1.5.2",
+  "parametros": 108924674,
+  "parametros_treinaveis": 108924674,
+  "parametros_congelados": 0,
+  "tempo_treino_s": 405.0714495149996,
+  "latencia_ms": 11.173792280005728,
+  "checkpoint_bytes": 435782011,
+  "historico": {
+    "loss_treino": [
+      0.5082497492162623,
+      0.5002055955978948,
+      0.4979995999872449
+    ],
+    "loss_validacao": [
+      0.49108047920212555,
+      0.5099770640783328,
+      0.49169372983791165
+    ],
+    "f1_toxica": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "precisao": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "recall": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "acuracia": 0.8074730842305257,
+  "precisao": 0.0,
+  "recall": 0.0,
+  "f1_toxica": 0.0,
+  "f1_macro": 0.44674141555711283,
+  "auc": 0.5056791795665635,
+  "matriz_confusao": [
+    [
+      2550,
+      0
+    ],
+    [
+      608,
+      0
+    ]
+  ]
+}
